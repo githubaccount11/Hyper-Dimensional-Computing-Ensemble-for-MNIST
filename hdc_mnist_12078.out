@@ -1,0 +1,378 @@
+============================================================
+ HDC ENSEMBLE FOR MNIST
+============================================================
+
+Loading MNIST dataset...
+Loading MNIST dataset...
+Training set: 60000 samples
+Test set: 10000 samples
+
+============================================================
+SINGLE MODEL BASELINE
+============================================================
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8067
+Epoch 1: Accuracy = 0.9026, Mistakes = 5762
+Epoch 2: Accuracy = 0.9789, Mistakes = 1560
+Epoch 3: Accuracy = 0.9845, Mistakes = 879
+Epoch 4: Accuracy = 0.9893, Mistakes = 586
+Epoch 5: Accuracy = 0.9944, Mistakes = 373
+
+Single Model Results:
+  Encoder: random
+  Training time: 84.86s
+  Train accuracy: 0.9944
+  Test accuracy: 0.9634
+
+============================================================
+RANDOM SEED ENSEMBLE
+============================================================
+
+Creating 5 models with different seeds...
+
+Training model 1/5
+  Encoder: random
+  Seed: 42
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8067
+Epoch 1: Accuracy = 0.9026, Mistakes = 5762
+Epoch 2: Accuracy = 0.9789, Mistakes = 1560
+Epoch 3: Accuracy = 0.9845, Mistakes = 879
+Epoch 4: Accuracy = 0.9893, Mistakes = 586
+Epoch 5: Accuracy = 0.9944, Mistakes = 373
+
+Training model 2/5
+  Encoder: random
+  Seed: 1042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8085
+Epoch 1: Accuracy = 0.9296, Mistakes = 5772
+Epoch 2: Accuracy = 0.9828, Mistakes = 1499
+Epoch 3: Accuracy = 0.9890, Mistakes = 873
+Epoch 4: Accuracy = 0.9909, Mistakes = 593
+Epoch 5: Accuracy = 0.9922, Mistakes = 393
+
+Training model 3/5
+  Encoder: random
+  Seed: 2042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8064
+Epoch 1: Accuracy = 0.9556, Mistakes = 5782
+Epoch 2: Accuracy = 0.9834, Mistakes = 1483
+Epoch 3: Accuracy = 0.9886, Mistakes = 891
+Epoch 4: Accuracy = 0.9921, Mistakes = 537
+Epoch 5: Accuracy = 0.9942, Mistakes = 370
+
+Training model 4/5
+  Encoder: random
+  Seed: 3042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8096
+Epoch 1: Accuracy = 0.9452, Mistakes = 5724
+Epoch 2: Accuracy = 0.9820, Mistakes = 1528
+Epoch 3: Accuracy = 0.9893, Mistakes = 870
+Epoch 4: Accuracy = 0.9904, Mistakes = 582
+Epoch 5: Accuracy = 0.9937, Mistakes = 411
+
+Training model 5/5
+  Encoder: random
+  Seed: 4042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8086
+Epoch 1: Accuracy = 0.9587, Mistakes = 5769
+Epoch 2: Accuracy = 0.9850, Mistakes = 1533
+Epoch 3: Accuracy = 0.9875, Mistakes = 891
+Epoch 4: Accuracy = 0.9902, Mistakes = 567
+Epoch 5: Accuracy = 0.9943, Mistakes = 408
+
+All models trained!
+Individual accuracies: ['0.9944', '0.9922', '0.9942', '0.9937', '0.9943']
+
+Ensemble Results (train time: 423.45s):
+----------------------------------------
+  Majority    : 0.9741
+  Weighted    : 0.9741
+  Soft        : 0.9759
+  Bundled     : 0.7874
+
+============================================================
+DIVERSE ENCODER ENSEMBLE
+============================================================
+
+Creating 4 models with different encoders...
+
+Training model 1/4
+  Encoder: random
+  Seed: 42
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8067
+Epoch 1: Accuracy = 0.9026, Mistakes = 5762
+Epoch 2: Accuracy = 0.9789, Mistakes = 1560
+Epoch 3: Accuracy = 0.9845, Mistakes = 879
+Epoch 4: Accuracy = 0.9893, Mistakes = 586
+Epoch 5: Accuracy = 0.9944, Mistakes = 373
+
+Training model 2/4
+  Encoder: level
+  Seed: 1042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8009
+Epoch 1: Accuracy = 0.9291, Mistakes = 6957
+Epoch 2: Accuracy = 0.9735, Mistakes = 1935
+Epoch 3: Accuracy = 0.9769, Mistakes = 1242
+Epoch 4: Accuracy = 0.9850, Mistakes = 899
+Epoch 5: Accuracy = 0.9869, Mistakes = 691
+
+Training model 3/4
+  Encoder: sparse
+  Seed: 2042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8049
+Epoch 1: Accuracy = 0.8953, Mistakes = 7375
+Epoch 2: Accuracy = 0.9693, Mistakes = 2174
+Epoch 3: Accuracy = 0.9743, Mistakes = 1695
+Epoch 4: Accuracy = 0.9612, Mistakes = 1388
+Epoch 5: Accuracy = 0.9709, Mistakes = 1152
+
+Training model 4/4
+  Encoder: ngram
+  Seed: 3042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.0987
+Epoch 1: Accuracy = 0.0975, Mistakes = 54147
+Epoch 2: Accuracy = 0.0975, Mistakes = 54147
+Epoch 3: Accuracy = 0.0975, Mistakes = 54147
+Epoch 4: Accuracy = 0.0975, Mistakes = 54147
+Epoch 5: Accuracy = 0.0975, Mistakes = 54147
+
+All models trained!
+Individual accuracies: ['0.9944', '0.9869', '0.9709', '0.0975']
+
+Ensemble Results (train time: 2166.99s):
+----------------------------------------
+  Majority    : 0.9645
+  Weighted    : 0.9645
+  Soft        : 0.1970
+  Bundled     : 0.8614
+
+Diversity Metrics:
+  Agreement rate: 0.0834
+  Average disagreement: 0.4792
+
+============================================================
+PATCH SIZE ENSEMBLE
+============================================================
+
+Creating models with patch sizes: [4, 7, 14]
+
+Training model 1/3
+  Encoder: patch
+  Seed: 42
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.7915
+Epoch 1: Accuracy = 0.9656, Mistakes = 5458
+Epoch 2: Accuracy = 0.9848, Mistakes = 1268
+Epoch 3: Accuracy = 0.9904, Mistakes = 680
+Epoch 4: Accuracy = 0.9936, Mistakes = 451
+Epoch 5: Accuracy = 0.9933, Mistakes = 267
+
+Training model 2/3
+  Encoder: patch
+  Seed: 1042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.7707
+Epoch 1: Accuracy = 0.9624, Mistakes = 5059
+Epoch 2: Accuracy = 0.9900, Mistakes = 1089
+Epoch 3: Accuracy = 0.9924, Mistakes = 462
+Epoch 4: Accuracy = 0.9950, Mistakes = 286
+Epoch 5: Accuracy = 0.9981, Mistakes = 165
+
+Training model 3/3
+  Encoder: patch
+  Seed: 2042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8186
+Epoch 1: Accuracy = 0.9621, Mistakes = 4854
+Epoch 2: Accuracy = 0.9917, Mistakes = 1112
+Epoch 3: Accuracy = 0.9955, Mistakes = 454
+Epoch 4: Accuracy = 0.9978, Mistakes = 229
+Epoch 5: Accuracy = 0.9986, Mistakes = 121
+
+All models trained!
+Individual accuracies: ['0.9933', '0.9981', '0.9986']
+
+Ensemble Results (train time: 732.43s):
+----------------------------------------
+  Majority    : 0.9744
+  Weighted    : 0.9744
+  Soft        : 0.9781
+  Bundled     : 0.8948
+
+============================================================
+FULL COMBINED ENSEMBLE
+============================================================
+
+Creating diverse ensemble with:
+  - Multiple random seeds
+  - Multiple encoders
+  - Multiple patch sizes
+
+Total models in ensemble: 9
+
+Training model 1/9
+  Encoder: random
+  Seed: 42
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8064
+Epoch 1: Accuracy = 0.9393, Mistakes = 5553
+Epoch 2: Accuracy = 0.9857, Mistakes = 1359
+Epoch 3: Accuracy = 0.9898, Mistakes = 795
+Epoch 4: Accuracy = 0.9906, Mistakes = 512
+Epoch 5: Accuracy = 0.9947, Mistakes = 316
+
+Training model 2/9
+  Encoder: random
+  Seed: 1042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8080
+Epoch 1: Accuracy = 0.9550, Mistakes = 5586
+Epoch 2: Accuracy = 0.9855, Mistakes = 1396
+Epoch 3: Accuracy = 0.9835, Mistakes = 769
+Epoch 4: Accuracy = 0.9918, Mistakes = 539
+Epoch 5: Accuracy = 0.9936, Mistakes = 358
+
+Training model 3/9
+  Encoder: random
+  Seed: 2042
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8064
+Epoch 1: Accuracy = 0.9471, Mistakes = 5575
+Epoch 2: Accuracy = 0.9863, Mistakes = 1334
+Epoch 3: Accuracy = 0.9908, Mistakes = 738
+Epoch 4: Accuracy = 0.9937, Mistakes = 477
+Epoch 5: Accuracy = 0.9959, Mistakes = 312
+
+Training model 4/9
+  Encoder: level
+  Seed: 100
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8010
+Epoch 1: Accuracy = 0.9344, Mistakes = 6589
+Epoch 2: Accuracy = 0.9771, Mistakes = 1762
+Epoch 3: Accuracy = 0.9810, Mistakes = 1183
+Epoch 4: Accuracy = 0.9897, Mistakes = 828
+Epoch 5: Accuracy = 0.9881, Mistakes = 608
+
+Training model 5/9
+  Encoder: sparse
+  Seed: 200
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.7888
+Epoch 1: Accuracy = 0.9253, Mistakes = 6974
+Epoch 2: Accuracy = 0.9701, Mistakes = 2018
+Epoch 3: Accuracy = 0.9750, Mistakes = 1540
+Epoch 4: Accuracy = 0.9836, Mistakes = 1296
+Epoch 5: Accuracy = 0.9837, Mistakes = 1068
+
+Training model 6/9
+  Encoder: ngram
+  Seed: 300
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.0981
+Epoch 1: Accuracy = 0.0974, Mistakes = 48521
+Epoch 2: Accuracy = 0.0974, Mistakes = 48517
+Epoch 3: Accuracy = 0.0974, Mistakes = 48517
+Epoch 4: Accuracy = 0.0974, Mistakes = 48517
+Epoch 5: Accuracy = 0.0974, Mistakes = 48517
+
+Training model 7/9
+  Encoder: patch
+  Seed: 400
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.7919
+Epoch 1: Accuracy = 0.9494, Mistakes = 5307
+Epoch 2: Accuracy = 0.9853, Mistakes = 1112
+Epoch 3: Accuracy = 0.9930, Mistakes = 623
+Epoch 4: Accuracy = 0.9949, Mistakes = 374
+Epoch 5: Accuracy = 0.9965, Mistakes = 230
+
+Training model 8/9
+  Encoder: patch
+  Seed: 500
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.7731
+Epoch 1: Accuracy = 0.9631, Mistakes = 4881
+Epoch 2: Accuracy = 0.9895, Mistakes = 993
+Epoch 3: Accuracy = 0.9956, Mistakes = 424
+Epoch 4: Accuracy = 0.9965, Mistakes = 239
+Epoch 5: Accuracy = 0.9981, Mistakes = 133
+
+Training model 9/9
+  Encoder: patch
+  Seed: 600
+Encoding training data...
+Initial bundling...
+Epoch 0 (Initial): Accuracy = 0.8217
+Epoch 1: Accuracy = 0.9704, Mistakes = 4768
+Epoch 2: Accuracy = 0.9926, Mistakes = 916
+Epoch 3: Accuracy = 0.9968, Mistakes = 368
+Epoch 4: Accuracy = 0.9975, Mistakes = 197
+Epoch 5: Accuracy = 0.9987, Mistakes = 94
+
+All models trained!
+Individual accuracies: ['0.9947', '0.9936', '0.9959', '0.9881', '0.9837', '0.0974', '0.9965', '0.9981', '0.9987']
+
+Calibrating model weights on validation set...
+Validation scores: ['0.9660', '0.9633', '0.9648', '0.9535', '0.9620', '0.0967', '0.9672', '0.9697', '0.9645']
+Calibrated weights: ['0.1276', '0.1242', '0.1261', '0.1126', '0.1226', '0.0000', '0.1291', '0.1323', '0.1257']
+
+Ensemble Results (train time: 2781.42s):
+----------------------------------------
+  Majority    : 0.9764
+  Weighted    : 0.9770
+  Soft        : 0.9779
+  Bundled     : 0.7350
+
+Diversity Metrics:
+  Agreement rate: 0.0897
+  Average disagreement: 0.2329
+  Double fault rate: 0.0220
+
+============================================================
+ FINAL RESULTS SUMMARY
+============================================================
+
+Single Model Baseline:   0.9634
+Seed Ensemble:           0.9759
+Encoder Ensemble:        0.1970
+Patch Ensemble:          0.9781
+
+Full Ensemble Methods:
+  Majority    : 0.9764
+  Weighted    : 0.9770
+  Soft        : 0.9779
+  Bundled     : 0.7350
+
+Best ensemble method: soft (0.9779)
+Improvement over single model: +0.0145 (1.5%)
